@@ -171,7 +171,7 @@ footer{text-align:center;font-size:11px;color:#999;padding:0 1rem 1.5rem}
 
   <div class="card">
     <h2>Ejemplo resuelto (así se escribe en el examen)</h2>
-    <p>Es el ejemplo del libro: resolver <span class="m">x^4 - 13x^2 + 36 = 0</span>.</p>
+    <p>Ejemplo resuelto: resolver <span class="m">x^4 - 13x^2 + 36 = 0</span>.</p>
     <div class="hoja">
       <div class="md">x^4 - 13x^2 + 36 = 0 \quad\xrightarrow{\;x^2 \,=\, z\;}\quad z^2 - 13z + 36 = 0</div>
       <div class="md">z = \dfrac{13 \pm \sqrt{169 - 144}}{2} = \dfrac{13 \pm 5}{2}\;\left\{\begin{array}{l} z = 9 \;\rightarrow\; x = \pm 3 \\[6pt] z = 4 \;\rightarrow\; x = \pm 2 \end{array}\right.</div>
@@ -232,7 +232,7 @@ footer{text-align:center;font-size:11px;color:#999;padding:0 1rem 1.5rem}
       <button class="calc-btn" onclick="resolverCalc()">Resolver</button>
     </div>
     <div class="prev" id="prev"></div>
-    <div class="libro-lbl">Ejercicios del libro (Entrénate, actividad 2). Pulsa uno para cargarlo:</div>
+    <div class="libro-lbl">Ejemplos para practicar. Pulsa uno para cargarlo:</div>
     <div class="libro" id="libro"></div>
   </div>
   <div id="calcOut"></div>
@@ -255,7 +255,7 @@ footer{text-align:center;font-size:11px;color:#999;padding:0 1rem 1.5rem}
 </div>
 
 </div>
-<footer>Basado en Matemáticas 4.º ESO B, Anaya (Operación Mundo), unidad 3. Reiniciar un nivel genera 10 ejercicios nuevos.</footer>
+<footer>Reiniciar un nivel genera 10 ejercicios nuevos.<br>Cristina Ramos García · IES San José (Badajoz) · <a href="https://cienciasymates.com">cienciasymates.com</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></footer>
 
 <script>
 /* ============ KaTeX ============ */
@@ -497,7 +497,7 @@ function genN1(t){
   }
   if(t===2){
     const k=pick([1,4,9,16,25,36,0,-4,-9,-16]);let ops,okT,ex;
-    if(k>0){const r=isqrt(k);okT=`x = ${r}\\;\\text{ y }\\;x = -${r}`;ops=[okT,`x = ${r}`,`x = ${k}\\;\\text{ y }\\;x = -${k}`,'\\text{No hay solución}'];ex=K(`x^2 = ${k} \\;\\rightarrow\\; x = \\pm\\sqrt{${k}} = \\pm ${r}`)+'. No olvides la negativa.'}
+    if(k>0){const r=isqrt(k);okT=`x = ${r}\\;\\text{ y }\\;x = -${r}`;ops=[okT,`x = ${r}`,r===k?`x = 0\\;\\text{ y }\\;x = ${r}`:`x = ${k}\\;\\text{ y }\\;x = -${k}`,'\\text{No hay solución}'];ex=K(`x^2 = ${k} \\;\\rightarrow\\; x = \\pm\\sqrt{${k}} = \\pm ${r}`)+'. No olvides la negativa.'}
     else if(k===0){okT='x = 0';ops=[okT,'\\text{No hay solución}','x = 1\\;\\text{ y }\\;x = -1','x = 0\\;\\text{ y }\\;x = 1'];ex=`${K('x^2 = 0')} solo se cumple para ${K('x = 0')}.`}
     else{const r=isqrt(-k);okT='\\text{No hay solución}';ops=[okT,`x = ${r}\\;\\text{ y }\\;x = -${r}`,`x = -${r}`,`x = ${-k}`];ex=`${K(`x^2 = ${k}`)} es imposible: ningún número al cuadrado da negativo.`}
     shuffle(ops);
